@@ -21,39 +21,39 @@ export default function NewsPage() {
         description="产品发布、技术洞察与公司动态。"
       />
 
-      <section className="py-20 sm:py-28">
+      <section className="py-20 sm:py-28" style={{ paddingTop: "52px", paddingBottom: "96px" }}>
         <Container>
-          <ul className="space-y-5">
+          <ul className="grid gap-3.5">
             {NEWS_ITEMS.map((item, idx) => (
               <Reveal key={item.slug} delay={idx * 0.05}>
                 <li>
                   <Link
                     href={`/news/${item.slug}`}
-                    className="hairline-card group block rounded-lg p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-8"
+                    className="hairline-card group block rounded-[14px] px-5 py-5 sm:px-8 sm:py-7 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-[var(--line-strong)] hover:shadow-[0_16px_38px_rgba(25,28,32,0.075)]"
                   >
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
-                      <div className="md:col-span-3 flex items-center gap-3">
+                    <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-[170px_1fr_24px] md:gap-7">
+                      <div>
                         <time
                           dateTime={item.date}
-                          className="text-sm tabular-nums text-[var(--muted)]"
+                          className="block text-[13px] font-semibold tabular-nums text-[var(--fg)]"
                         >
                           {item.date.replace(/-/g, ".")}
                         </time>
-                        <span className="text-xs text-[var(--subtle)]">
+                        <span className="mt-2.5 inline-flex rounded-full border border-[var(--line)] px-2 py-1 text-[11px] text-[var(--gold)]">
                           {item.category}
                         </span>
                       </div>
-                      <div className="md:col-span-8">
-                        <h2 className="text-xl font-semibold text-[var(--fg)] sm:text-2xl">
+                      <div>
+                        <h2 className="text-lg font-semibold leading-[1.45] tracking-[-0.015em] text-[var(--fg)] sm:text-[22px]">
                           {item.title}
                         </h2>
-                        <p className="mt-2 text-[var(--muted)] leading-relaxed">
+                        <p className="mt-2.5 max-w-[760px] text-sm leading-[1.85] text-[var(--muted)]">
                           {item.excerpt}
                         </p>
                       </div>
-                      <div className="md:col-span-1 flex md:justify-end">
+                      <div className="pt-0.5 md:flex md:justify-end">
                         <ArrowUpRight
-                          className="h-5 w-5 text-[var(--muted)] group-hover:text-[var(--fg)] transition-colors"
+                          className="h-5 w-5 text-[var(--brand)]"
                           aria-hidden
                         />
                       </div>

@@ -12,14 +12,6 @@ export const metadata = buildPageMetadata({
   path: "/products",
 });
 
-const PRODUCT_ACCENTS = [
-  "var(--accent)",
-  "var(--accent)",
-  "var(--accent)",
-  "var(--accent)",
-  "var(--accent)",
-];
-
 export default function ProductsPage() {
   return (
     <>
@@ -29,63 +21,49 @@ export default function ProductsPage() {
         description="从云端 Agent 到企业级 AI 员工平台，从模型平台到行业知识与落地咨询 —— 一套可演进的产品矩阵。"
       />
 
-      <section className="py-20 sm:py-28">
+      <section
+        className="relative py-14 sm:py-24"
+        style={{ paddingTop: "56px", paddingBottom: "96px" }}
+      >
         <Container>
-          <div className="space-y-6">
-            {PRODUCTS.map((product, idx) => {
-              const accent = PRODUCT_ACCENTS[idx] ?? "var(--brand)";
-              return (
-                <Reveal key={product.id}>
-                  <article
-                    id={product.id}
-                    className="hairline-card grid scroll-mt-24 grid-cols-1 gap-8 rounded-lg p-7 md:grid-cols-12 md:gap-16 sm:p-9"
-                  >
-                    <div className="md:col-span-5">
-                      <div
-                        className="mb-7 h-1 w-16 rounded-full"
-                        style={{ background: accent }}
-                        aria-hidden
-                      />
-                      <div className="flex items-center gap-3 mb-4">
-                        <span className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--gold)]">
-                          0{idx + 1} · {getCategoryLabel(product.category)}
-                        </span>
-                        <span className="rounded-md border border-[var(--line)] bg-white px-2 py-0.5 text-xs text-[var(--muted)]">
-                          {getStatusLabel(product.status)}
-                        </span>
-                      </div>
-                      <h2 className="text-3xl font-semibold sm:text-4xl">
-                        {product.name}
-                      </h2>
-                      <p className="mt-3 text-lg text-[var(--fg)]">
-                        {product.tagline}
-                      </p>
+          <div className="grid gap-[22px]">
+            {PRODUCTS.map((product, idx) => (
+              <Reveal key={product.id}>
+                <article
+                  id={product.id}
+                  className="product-card hairline-card"
+                >
+                  {/* 左侧竖条装饰 */}
+                  <span className="product-card-accent" aria-hidden />
+
+                  <div>
+                    <div className="product-accent-bar" aria-hidden />
+                    <div className="product-id">
+                      <span className="num">
+                        0{idx + 1} · {getCategoryLabel(product.category)}
+                      </span>
+                      <span className="status">
+                        {getStatusLabel(product.status)}
+                      </span>
                     </div>
-                    <div className="md:col-span-7">
-                      <p className="text-base text-[var(--muted)] leading-relaxed">
-                        {product.description}
-                      </p>
-                      <ul className="mt-8 space-y-3">
-                        {product.features.map((feature) => (
-                          <li
-                            key={feature}
-                            className="flex items-start gap-3 text-[var(--fg)]"
-                          >
-                            <Check
-                              className="mt-0.5 h-5 w-5 shrink-0 text-[var(--brand)]"
-                              strokeWidth={2}
-                              aria-hidden
-                              style={{ color: accent }}
-                            />
-                            <span>{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </article>
-                </Reveal>
-              );
-            })}
+                    <h2>{product.name}</h2>
+                    <p className="tagline">{product.tagline}</p>
+                  </div>
+
+                  <div>
+                    <p className="desc">{product.description}</p>
+                    <ul className="product-features">
+                      {product.features.map((feature) => (
+                        <li key={feature}>
+                          <Check className="check" strokeWidth={2} aria-hidden />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
           </div>
         </Container>
       </section>

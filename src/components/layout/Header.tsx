@@ -39,8 +39,7 @@ export function Header() {
       <div
         className="h-[3px] w-full"
         style={{
-          background:
-            "linear-gradient(90deg, var(--accent) 0 18%, var(--gold) 18% 22%, transparent 22%)",
+          background: "linear-gradient(90deg, var(--brand), var(--gold))",
         }}
         aria-hidden
       />

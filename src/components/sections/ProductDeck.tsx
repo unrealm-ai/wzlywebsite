@@ -149,7 +149,7 @@ export function ProductDeck() {
       <div className="w-full">
         {/* 区块标题 */}
         <div className="mb-8 sm:mb-10 md:mb-12">
-          <p className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-[var(--accent)]">
+          <p className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-[var(--gold)]">
             01 / Product Matrix
           </p>
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">

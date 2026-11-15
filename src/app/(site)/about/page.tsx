@@ -70,6 +70,24 @@ const MILESTONES = [
   { year: "2026", title: "智能体平台公测", desc: "Agent Cloud 与 Compass 行业助手发布。" },
 ] as const;
 
+const APPROACH_STEPS = [
+  {
+    index: "01",
+    title: "研究判断",
+    desc: "探索模型推理、多智能体协同与工具调用",
+  },
+  {
+    index: "02",
+    title: "工程实现",
+    desc: "以系统架构、可观测与稳定性为基础",
+  },
+  {
+    index: "03",
+    title: "产品交付",
+    desc: "从真实场景出发，打磨可靠的产品体验",
+  },
+] as const;
+
 export default function AboutPage() {
   return (
     <>
@@ -88,7 +106,7 @@ export default function AboutPage() {
           aria-hidden
         />
         <Container>
-          <div className="grid min-h-[520px] gap-10 py-20 sm:py-28 lg:grid-cols-12 lg:items-end">
+          <div className="grid min-h-[520px] items-center gap-10 py-20 sm:py-28 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-8">
               <p className="mb-5 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold)]">
                 <span className="h-px w-8 bg-[var(--gold)]" aria-hidden />
@@ -99,10 +117,51 @@ export default function AboutPage() {
                 <span className="block text-[var(--accent)]">变成系统的人</span>
               </h1>
             </div>
-            <div className="border-l border-[var(--line)] pl-6 lg:col-span-4">
-              <p className="max-w-md text-lg leading-relaxed text-[var(--muted)]">
-                未知领域由研究、工程与产品团队共同组成，专注于把大模型与智能体技术转化为企业可落地、可治理、可持续运行的产品。
-              </p>
+
+            {/* 右：企业 AI 能力协同面板 */}
+            <div className="lg:col-span-4">
+              <div className="about-hero-panel">
+                <div className="about-panel-head">
+                  <span>
+                    UNREALM AI <i>/</i> OUR APPROACH
+                  </span>
+                  <span className="about-panel-count">01 — 03</span>
+                </div>
+
+                <div className="about-panel-intro">
+                  <span className="about-panel-eyebrow">
+                    FROM CAPABILITY TO REAL BUSINESS
+                  </span>
+                  <p>
+                    让前沿 AI 能力，经过研究、工程与产品的协同，成为企业可以持续使用的系统。
+                  </p>
+                </div>
+
+                <div className="about-panel-steps" aria-label="企业 AI 能力协同">
+                  {APPROACH_STEPS.map((step) => (
+                    <div key={step.index} className="about-panel-step">
+                      <span className="about-step-index">{step.index}</span>
+                      <div className="about-step-copy">
+                        <strong>{step.title}</strong>
+                        <small>{step.desc}</small>
+                      </div>
+                      <span className="about-step-mark" aria-hidden="true">
+                        ↗
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="about-panel-foot">
+                  <span>RESEARCH</span>
+                  <i />
+                  <span>ENGINEERING</span>
+                  <i />
+                  <span>DELIVERY</span>
+                </div>
+
+                <span className="about-panel-orbit" aria-hidden="true" />
+              </div>
             </div>
           </div>
         </Container>

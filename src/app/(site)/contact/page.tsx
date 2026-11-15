@@ -1,4 +1,4 @@
-import { Mail, MapPin, MessageSquare } from "lucide-react";
+import { Mail, MapPin, MessageSquare, ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { PageHero } from "@/components/sections/PageHero";
 import { Reveal } from "@/components/motion/Reveal";
@@ -97,14 +97,14 @@ export default function ContactPage() {
             </Reveal>
 
             <Reveal delay={0.08} className="md:col-span-7">
-              <form className="hairline-card space-y-5 rounded-lg p-6 sm:p-8">
+              <form className="hairline-card space-y-5 rounded-2xl p-6 sm:p-8">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
                     <label
                       htmlFor="name"
                       className="block text-sm font-medium mb-2"
                     >
-                      姓名
+                      姓名 *
                     </label>
                     <input
                       id="name"
@@ -133,7 +133,7 @@ export default function ContactPage() {
                     htmlFor="email"
                     className="block text-sm font-medium mb-2"
                   >
-                    工作邮箱
+                    工作邮箱 *
                   </label>
                   <input
                     id="email"
@@ -144,10 +144,29 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <label
+                    htmlFor="topic"
+                    className="block text-sm font-medium mb-2"
+                  >
+                    合作方向
+                  </label>
+                  <select
+                    id="topic"
+                    className="h-11 w-full rounded-md border border-[var(--line)] bg-white px-4 text-sm transition-colors focus:border-[var(--fg)] focus:outline-none"
+                  >
+                    <option>企业 AI 解决方案</option>
+                    <option>Agent Cloud</option>
+                    <option>Identale</option>
+                    <option>Atlas 2.0</option>
+                    <option>技术合作</option>
+                    <option>其他需求</option>
+                  </select>
+                </div>
+                <div>
+                  <label
                     htmlFor="message"
                     className="block text-sm font-medium mb-2"
                   >
-                    合作需求
+                    需求描述 *
                   </label>
                   <textarea
                     id="message"
@@ -156,11 +175,15 @@ export default function ContactPage() {
                     className="w-full resize-y rounded-md border border-[var(--line)] bg-white px-4 py-3 text-sm transition-colors focus:border-[var(--fg)] focus:outline-none"
                   />
                 </div>
+                <p className="text-[13px] text-[var(--muted)]">
+                  提交后将打开本地邮件客户端，由您确认并发送邮件。当前静态页面尚未连接在线表单服务。
+                </p>
                 <button
                   type="button"
-                  className="inline-flex h-11 items-center justify-center rounded-md bg-[var(--fg)] px-6 text-sm font-medium text-[var(--bg)] shadow-sm transition-[opacity,transform,box-shadow] hover:-translate-y-0.5 hover:opacity-90 hover:shadow-md"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[var(--ink)] px-6 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent)]"
                 >
                   提交需求
+                  <ArrowUpRight className="h-4 w-4" aria-hidden />
                 </button>
               </form>
             </Reveal>

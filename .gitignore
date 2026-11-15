@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# playwright-cli 临时产物
+/.playwright-cli/
+
+# WorkBuddy 项目工作记忆（本地辅助数据）
+/.workbuddy/

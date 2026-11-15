@@ -25,9 +25,9 @@ const sizeClasses: Record<Size, string> = {
 // 颜色用 inline style 直接钉死，避免任何 Tailwind 任意值类的解析风险
 const variantStyles: Record<Variant, CSSProperties> = {
   primary: {
-    backgroundColor: "#111315",
+    backgroundColor: "#253cff",
     color: "#ffffff",
-    boxShadow: "0 12px 28px -16px rgba(17,19,21,0.65)",
+    boxShadow: "0 7px 18px rgba(37,60,255,0.18)",
   },
   ghost: {
     backgroundColor: "transparent",
