@@ -47,7 +47,7 @@ export function Hero() {
           <div className="hero-copy">
             <p className="mb-6 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold)]">
               <span className="h-px w-8 bg-[var(--gold)]" aria-hidden />
-              Enterprise AI · Boundary Lab
+              Enterprise AI
             </p>
             <h1 className="hero-title">
               让智能
@@ -81,7 +81,7 @@ export function Hero() {
               </ButtonLink>
             </div>
 
-            <dl className="mt-12 grid max-w-xl grid-cols-3 border-t border-[var(--line)]">
+            {/* <dl className="mt-12 grid max-w-xl grid-cols-3 border-t border-[var(--line)]">
               {HERO_PROOFS.map(([value, label], idx) => (
                 <div
                   key={label}
@@ -93,7 +93,7 @@ export function Hero() {
                   </dd>
                 </div>
               ))}
-            </dl>
+            </dl> */}
           </div>
 
           {/* 右：从能力到交付 · 流程面板 */}
@@ -124,13 +124,13 @@ export function Hero() {
               ))}
             </div>
 
-            <div className="approach-foot">
+            {/* <div className="approach-foot">
               <span>MODEL</span>
               <i />
               <span>ENGINEERING</span>
               <i />
               <span>DELIVERY</span>
-            </div>
+            </div> */}
           </section>
         </div>
       </Container>

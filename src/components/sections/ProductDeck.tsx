@@ -167,7 +167,7 @@ export function ProductDeck() {
         {/* 卡片组小标题 + 分隔线 */}
         <div className="mb-6 flex items-center gap-4">
           <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--muted)]">
-            Product Collection / 0{total}
+            OUR PRODUCTS / 0{total}
           </p>
           <span className="h-px flex-1 bg-[var(--line)]" aria-hidden />
         </div>

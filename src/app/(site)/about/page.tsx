@@ -167,7 +167,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-[var(--bg)] py-20 sm:py-28">
+      {/* <section className="bg-[var(--bg)] py-20 sm:py-28">
         <Container>
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
@@ -210,7 +210,7 @@ export default function AboutPage() {
             ))}
           </div>
         </Container>
-      </section>
+      </section> */}
 
       <section id="team" className="scroll-mt-24 bg-[var(--surface)] py-20 sm:py-28">
         <Container>
