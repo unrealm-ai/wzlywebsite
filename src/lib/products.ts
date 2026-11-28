@@ -7,6 +7,8 @@ export interface Product {
   features: string[];
   status: "available" | "preview" | "coming-soon";
   category: "platform" | "agent" | "service";
+  /** 外部链接：体验地址、开源仓库等 */
+  links?: { label: string; href: string }[];
 }
 
 const STATUS_LABEL: Record<Product["status"], string> = {
@@ -46,19 +48,23 @@ export const PRODUCTS: Product[] = [
     category: "agent",
   },
   {
-    id: "identale",
-    name: "Identale",
-    tagline: "企业级 AI 员工平台",
+    id: "kikoteam",
+    name: "Kikoteam",
+    tagline: "面向组织协作的企业级 AI 员工平台",
     description:
-      "面向企业的 AI 员工平台，让 AI 员工融入团队协作与日常业务，帮助企业将重复工作交给 AI，让团队专注于更有价值的任务。",
+      "Kikoteam 将 AI 员工的身份、职责、权限与持续工作能力结合起来，支持在飞书、钉钉、企业微信内交互、任务追踪与主动推进，以及工作交接和结果验收，让 AI 从个人提效迈向组织提效。已开源，支持企业自托管。",
     features: [
-      "围绕企业岗位与业务场景配置 AI 员工",
-      "结合企业知识与工作要求处理任务",
-      "支持人与 AI 员工协同推进工作",
-      "统一管理 AI 员工与任务进展",
+      "为岗位配置 AI 员工：绑定模型、Skill 与 MCP 插件",
+      "在飞书、钉钉、企业微信里委派任务、持续沟通",
+      "任务追踪与主动推进，多 AI 员工交接与验收",
+      "企业自托管，按场景限定权限与数据边界",
     ],
-    status: "coming-soon",
+    status: "available",
     category: "platform",
+    links: [
+      { label: "抢鲜体验", href: "https://kiko.weizhilingyu.com/" },
+      { label: "GitHub 开源", href: "https://github.com/unrealm-ai/kikoteam" },
+    ],
   },
   {
     id: "atlas",

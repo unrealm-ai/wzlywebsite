@@ -1,13 +1,69 @@
+import { KIKOTEAM_LAUNCH_BODY } from "@/content/news/kikoteam-launch";
+
+/** 文章正文块 —— 用结构化数据描述，渲染见 components/article/ArticleBody */
+export type ArticleBlock =
+  | { type: "lead"; text: string }
+  | { type: "p"; text: string }
+  | { type: "h2"; eyebrow?: string; text: string }
+  | { type: "quote"; text: string }
+  | { type: "statement"; eyebrow?: string; text: string }
+  | {
+      type: "figure";
+      src: string;
+      alt: string;
+      caption?: string;
+      width: number;
+      height: number;
+      /** 动图：不做任何处理，原样输出 */
+      animated?: boolean;
+    };
+
+export interface NewsLink {
+  label: string;
+  href: string;
+}
+
 export interface NewsItem {
   slug: string;
   title: string;
   excerpt: string;
   date: string;
   category: string;
+  /** 封面图（public 下路径）与尺寸 */
+  cover?: { src: string; width: number; height: number; alt: string };
+  /** 文首快捷链接，如开源地址、体验地址 */
+  links?: NewsLink[];
+  /** 正文；缺省时详情页显示摘要 */
+  body?: ArticleBlock[];
+  /** 首发来源 */
+  source?: NewsLink;
 }
 
-// 临时占位数据；MDX 模块接入后这里可以替换为内容文件读取。
+// 按日期倒序排列；首页取第一条作为头条
 export const NEWS_ITEMS: NewsItem[] = [
+  {
+    slug: "kikoteam-launch",
+    title: "Kikoteam 正式发布：从个人提效，迈向组织提效",
+    excerpt:
+      "Kikoteam，一个面向组织协作的企业级 AI 员工平台。让 AI 员工拥有清晰的岗位权责、持续推进目标的能力，在企业协作中真正接得住、推得动、管得住。",
+    date: "2026-11-28",
+    category: "产品发布",
+    cover: {
+      src: "/news/kikoteam-launch/cover.webp",
+      width: 1280,
+      height: 544,
+      alt: "Kikoteam 产品正式发布：从个人提效，迈向组织提效",
+    },
+    links: [
+      { label: "开源地址", href: "https://github.com/unrealm-ai/kikoteam" },
+      { label: "抢鲜体验", href: "https://kiko.weizhilingyu.com/" },
+    ],
+    body: KIKOTEAM_LAUNCH_BODY,
+    source: {
+      label: "未知领域AI 公众号",
+      href: "https://mp.weixin.qq.com/s/QAvArPF3jv6O8Q3VGKmEWw",
+    },
+  },
   {
     slug: "welcome",
     title: "未知领域正式发布：探索智能体的新边界",

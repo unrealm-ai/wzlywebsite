@@ -1,7 +1,10 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
+import { ArticleBody } from "@/components/article/ArticleBody";
+import { ButtonLink } from "@/components/ui/Button";
 import { NEWS_ITEMS, getNewsItem } from "@/lib/news";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -23,6 +26,7 @@ export async function generateMetadata({ params }: PageProps) {
     title: item ? `新闻 · ${item.title}` : `新闻 · ${slug}`,
     description: item?.excerpt,
     path: `/news/${slug}`,
+    image: item?.cover?.src,
   });
 }
 
@@ -54,7 +58,7 @@ export default async function NewsDetailPage({ params }: PageProps) {
       </Container>
 
       <Container width="narrow">
-        <header className="pt-16 pb-12 sm:pt-24">
+        <header className="mx-auto max-w-[720px] pt-16 pb-12 sm:pt-24">
           <time
             dateTime={item.date}
             className="eyebrow block text-muted"
@@ -67,13 +71,61 @@ export default async function NewsDetailPage({ params }: PageProps) {
           <p className="mt-8 text-xl leading-[1.75] text-ink/80">
             {item.excerpt}
           </p>
+          {item.links && item.links.length > 0 && (
+            <div className="mt-10 flex flex-wrap gap-3">
+              {item.links.map((link, lIdx) => (
+                <ButtonLink
+                  key={link.href}
+                  href={link.href}
+                  variant={lIdx === 0 ? "ink" : "outline"}
+                >
+                  {link.label}
+                </ButtonLink>
+              ))}
+            </div>
+          )}
         </header>
 
-        <div className="prose-article border-t border-line pt-12 pb-20">
-          <p>
-            未知领域专注于大模型与智能体技术，把前沿研究转化为可落地的产品。我们相信下一代生产力源自人与智能体的协作。
-          </p>
-          <blockquote>探索未知，定义边界 —— 这是我们正在做的事。</blockquote>
+        {item.cover && (
+          <div className="article-wide mb-16 overflow-hidden rounded-[24px] bg-ink">
+            <Image
+              src={item.cover.src}
+              alt={item.cover.alt}
+              width={item.cover.width}
+              height={item.cover.height}
+              priority
+              sizes="(min-width: 1100px) 1040px, 100vw"
+              className="h-auto w-full"
+            />
+          </div>
+        )}
+
+        <div className="mx-auto max-w-[720px] border-t border-line pt-12 pb-20">
+          {item.body ? (
+            <ArticleBody blocks={item.body} />
+          ) : (
+            <div className="prose-article">
+              <p>
+                未知领域专注于大模型与智能体技术，把前沿研究转化为可落地的产品。我们相信下一代生产力源自人与智能体的协作。
+              </p>
+              <blockquote>探索未知，定义边界 —— 这是我们正在做的事。</blockquote>
+            </div>
+          )}
+
+          {item.source && (
+            <p className="mt-16 border-t border-line pt-6 text-sm text-muted">
+              本文首发于
+              <a
+                href={item.source.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mx-1 text-klein underline-offset-4 hover:underline"
+              >
+                {item.source.label}
+              </a>
+              。
+            </p>
+          )}
         </div>
       </Container>
 

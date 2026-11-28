@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Container } from "@/components/layout/Container";
 import { PageHero } from "@/components/sections/PageHero";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { ButtonLink } from "@/components/ui/Button";
 import { PRODUCTS, getStatusLabel, getCategoryLabel } from "@/lib/products";
 import { buildPageMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -9,7 +10,7 @@ import { cn } from "@/lib/utils";
 export const metadata = buildPageMetadata({
   title: "产品与服务",
   description:
-    "未知领域提供 Agent Cloud、Identale 企业级 AI 员工平台、企业级大模型平台、行业知识助手与端到端 AI 咨询服务。",
+    "未知领域提供 Agent Cloud、Kikoteam 企业级 AI 员工平台、企业级大模型平台、行业知识助手与端到端 AI 咨询服务。",
   path: "/products",
 });
 
@@ -121,6 +122,20 @@ export default function ProductsPage() {
                       </li>
                     ))}
                   </ul>
+
+                  {product.links && product.links.length > 0 && (
+                    <div className="mt-8 flex flex-wrap gap-3">
+                      {product.links.map((link, lIdx) => (
+                        <ButtonLink
+                          key={link.href}
+                          href={link.href}
+                          variant={lIdx === 0 ? "primary" : "outline"}
+                        >
+                          {link.label}
+                        </ButtonLink>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </article>
             );

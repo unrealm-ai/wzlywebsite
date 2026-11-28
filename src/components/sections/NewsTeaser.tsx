@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { SectionHeader } from "@/components/layout/SectionHeader";
@@ -41,6 +42,18 @@ export function NewsTeaser() {
                 <time dateTime={featured.date}>{formatDate(featured.date)}</time>
                 <span>{featured.category}</span>
               </div>
+              {featured.cover && (
+                <div className="relative my-8 overflow-hidden rounded-2xl border border-white/10">
+                  <Image
+                    src={featured.cover.src}
+                    alt={featured.cover.alt}
+                    width={featured.cover.width}
+                    height={featured.cover.height}
+                    sizes="(min-width: 1024px) 720px, 100vw"
+                    className="h-auto w-full transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.02]"
+                  />
+                </div>
+              )}
               <div className="relative">
                 <h3 className="max-w-xl text-3xl font-semibold leading-[1.25] tracking-[-0.02em] sm:text-[40px]">
                   {featured.title}

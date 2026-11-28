@@ -58,8 +58,13 @@ export function ButtonLink({
 
   const isExternal = /^(mailto:|tel:|https?:|#)/.test(href);
   if (isExternal) {
+    const newTab = /^https?:/.test(href);
     return (
-      <a href={href} className={classes}>
+      <a
+        href={href}
+        className={classes}
+        {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
         {content}
       </a>
     );
