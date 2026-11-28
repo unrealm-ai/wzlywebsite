@@ -1,85 +1,93 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
-import { Reveal } from "@/components/motion/Reveal";
+import { SectionHeader } from "@/components/layout/SectionHeader";
+import { ButtonLink } from "@/components/ui/Button";
+import { NEWS_ITEMS } from "@/lib/news";
 
-// 新闻动态 —— 大卡 + 小卡（对齐参考 HTML）
+function formatDate(date: string) {
+  return date.replace(/-/g, ".");
+}
+
 export function NewsTeaser() {
+  const [featured, ...rest] = NEWS_ITEMS;
+
   return (
-    <section className="border-b border-[var(--line)]">
+    <section className="border-t border-line bg-paper-2/60 py-24 sm:py-36">
       <Container>
-        <div className="py-20 sm:py-28">
-          <Reveal>
-            <div className="mb-12 flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-              <div>
-                <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold)]">
-                  04 / News &amp; Insights
-                </p>
-                <h2 className="text-3xl font-semibold leading-[1.2] sm:text-5xl">
-                  保持探索的脚步
-                </h2>
+        <SectionHeader
+          index="04"
+          label="News & Insights / 新闻动态"
+          title="保持探索的脚步"
+          description="产品发布、技术洞察与公司动态。持续记录 AI 从技术探索走向企业应用的过程。"
+          action={
+            <ButtonLink href="/news" variant="outline">
+              查看新闻动态
+            </ButtonLink>
+          }
+        />
+
+        <div className="mt-14 grid gap-4 sm:mt-20 lg:grid-cols-12">
+          {featured && (
+            <Link
+              href={`/news/${featured.slug}`}
+              className="group relative flex min-h-[420px] flex-col justify-between overflow-hidden rounded-[24px] bg-ink p-6 text-white sm:p-10 lg:col-span-7"
+            >
+              <div
+                className="pointer-events-none absolute -right-24 -bottom-24 h-80 w-80 rounded-full bg-klein opacity-70 blur-[90px] transition-opacity duration-700 group-hover:opacity-100"
+                aria-hidden
+              />
+              <div className="eyebrow relative flex justify-between text-white/50">
+                <time dateTime={featured.date}>{formatDate(featured.date)}</time>
+                <span>{featured.category}</span>
               </div>
-              <p className="max-w-md text-sm leading-7 text-[var(--muted)]">
-                产品发布、技术洞察与公司动态。持续记录 AI 从技术探索走向企业应用的过程。
-              </p>
-            </div>
-          </Reveal>
+              <div className="relative">
+                <h3 className="max-w-xl text-3xl font-semibold leading-[1.25] tracking-[-0.02em] sm:text-[40px]">
+                  {featured.title}
+                </h3>
+                <p className="mt-5 max-w-lg text-[15px] leading-[1.85] text-white/60">
+                  {featured.excerpt}
+                </p>
+                <span className="mt-8 inline-flex items-center gap-2 text-sm font-medium">
+                  阅读全文
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-1 group-hover:-translate-y-1"
+                    aria-hidden
+                  />
+                </span>
+              </div>
+            </Link>
+          )}
 
-          <div className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-            {/* 大卡 */}
-            <Reveal>
-              <article className="flex min-h-[310px] flex-col justify-between rounded-2xl border border-[var(--line)] bg-gradient-to-br from-white to-[#f0f1ed] p-7">
-                <div className="text-[13px] text-[var(--muted)]">
-                  2026.05.10　/　公司动态
-                </div>
-                <div>
-                  <h3 className="max-w-xl text-3xl leading-snug text-[var(--fg)]">
-                    未知领域正式发布：探索智能体的新边界
-                  </h3>
-                  <p className="mt-3 text-[13px] text-[var(--muted)]">
-                    我们相信，下一代生产力源自人与智能体的协作。以工程化能力推动 AI 进入真实业务场景。
-                  </p>
-                </div>
+          <ul className="flex flex-col gap-4 lg:col-span-5">
+            {rest.map((item) => (
+              <li key={item.slug} className="flex-1">
                 <Link
-                  href="/news"
-                  className="inline-flex items-center justify-between text-sm font-bold text-[var(--fg)] transition-colors hover:text-[var(--accent-strong)]"
+                  href={`/news/${item.slug}`}
+                  className="group flex h-full flex-col justify-between gap-8 rounded-[24px] border border-line-strong bg-paper p-6 transition-colors duration-300 hover:border-ink sm:p-8"
                 >
-                  查看新闻动态
-                  <ArrowUpRight className="h-4 w-4 text-[var(--accent)]" aria-hidden />
+                  <div className="eyebrow flex justify-between text-muted">
+                    <time dateTime={item.date}>{formatDate(item.date)}</time>
+                    <span className="text-klein">{item.category}</span>
+                  </div>
+                  <div className="flex items-end justify-between gap-6">
+                    <div>
+                      <h3 className="text-xl font-semibold leading-[1.4] tracking-[-0.01em]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-[1.8] text-muted">
+                        {item.excerpt}
+                      </p>
+                    </div>
+                    <ArrowUpRight
+                      className="h-5 w-5 shrink-0 text-ink transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-1 group-hover:-translate-y-1"
+                      aria-hidden
+                    />
+                  </div>
                 </Link>
-              </article>
-            </Reveal>
-
-            {/* 小卡组 */}
-            <div className="grid gap-4">
-              <Reveal delay={0.06}>
-                <article className="rounded-2xl border border-[var(--line)] bg-white p-7">
-                  <div className="text-[13px] text-[var(--muted)]">
-                    2026.04.22　/　产品更新
-                  </div>
-                  <h3 className="mt-4 text-lg font-semibold text-[var(--fg)]">
-                    unrealm-ai Atlas 2.0：企业级大模型平台更新
-                  </h3>
-                  <p className="mt-2 text-[13px] text-[var(--muted)]">
-                    多模型路由、Prompt 版本管理与可观测能力。
-                  </p>
-                </article>
-              </Reveal>
-              <Reveal delay={0.12}>
-                <article className="rounded-2xl border border-[var(--line)] bg-white p-7">
-                  <div className="text-[13px] text-[var(--muted)]">
-                    2026.04.05　/　产品发布
-                  </div>
-                  <h3 className="mt-4 text-lg font-semibold text-[var(--fg)]">
-                    Agent Cloud 公测开启
-                  </h3>
-                  <p className="mt-2 text-[13px] text-[var(--muted)]">
-                    云上托管的 Agents，支持多内核与多模型协作。
-                  </p>
-                </article>
-              </Reveal>
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
     </section>

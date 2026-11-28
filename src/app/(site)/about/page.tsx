@@ -1,8 +1,10 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
+import { SectionHeader } from "@/components/layout/SectionHeader";
+import { PageHero } from "@/components/sections/PageHero";
+import { ContactSection } from "@/components/sections/ContactSection";
+import { PRINCIPLES } from "@/components/sections/AboutBand";
 import { buildPageMetadata } from "@/lib/seo";
-import { cn } from "@/lib/utils";
 
 export const metadata = buildPageMetadata({
   title: "关于我们",
@@ -10,24 +12,6 @@ export const metadata = buildPageMetadata({
     "未知领域（unrealm-ai）由 AI 研究、工程与产品团队组成，致力于把前沿智能技术真正落地。",
   path: "/about",
 });
-
-const PRINCIPLES = [
-  {
-    index: "01",
-    title: "研究先行",
-    description: "持续追踪模型推理、多智能体协同与工具调用，把前沿能力拆解为可验证模块。",
-  },
-  {
-    index: "02",
-    title: "工程收敛",
-    description: "以系统架构、可观测和稳定性为约束，让 AI 能力进入真实业务流程。",
-  },
-  {
-    index: "03",
-    title: "产品落地",
-    description: "从用户场景出发，把复杂技术转化为清晰、可靠、可持续演进的产品体验。",
-  },
-] as const;
 
 const TEAM_MEMBERS = [
   {
@@ -62,8 +46,6 @@ const TEAM_MEMBERS = [
   },
 ] as const;
 
-const HAS_ODD_TEAM_COUNT = TEAM_MEMBERS.length % 2 === 1;
-
 const MILESTONES = [
   { year: "2024", title: "公司创立", desc: "由 AI 研究、工程与产品团队共同发起。" },
   { year: "2025", title: "首款产品发布", desc: "unrealm-ai Atlas 1.0 上线，服务首批企业客户。" },
@@ -71,116 +53,60 @@ const MILESTONES = [
 ] as const;
 
 const APPROACH_STEPS = [
-  {
-    index: "01",
-    title: "研究判断",
-    desc: "探索模型推理、多智能体协同与工具调用",
-  },
-  {
-    index: "02",
-    title: "工程实现",
-    desc: "以系统架构、可观测与稳定性为基础",
-  },
-  {
-    index: "03",
-    title: "产品交付",
-    desc: "从真实场景出发，打磨可靠的产品体验",
-  },
+  { index: "01", title: "研究判断", desc: "探索模型推理、多智能体协同与工具调用" },
+  { index: "02", title: "工程实现", desc: "以系统架构、可观测与稳定性为基础" },
+  { index: "03", title: "产品交付", desc: "从真实场景出发，打磨可靠的产品体验" },
 ] as const;
 
 export default function AboutPage() {
   return (
     <>
-      <section className="relative isolate overflow-hidden border-b border-[var(--line)] bg-[var(--bg)]">
-        <div
-          className="absolute inset-0 -z-20 bg-cover bg-[70%_center] opacity-75"
-          style={{ backgroundImage: "url('/visuals/boundary-field.webp')" }}
-          aria-hidden
-        />
-        <div
-          className="absolute inset-0 -z-10"
-          style={{
-            background:
-              "linear-gradient(90deg, rgba(248,246,241,0.98) 0%, rgba(248,246,241,0.9) 50%, rgba(248,246,241,0.46) 100%)",
-          }}
-          aria-hidden
-        />
+      <PageHero
+        eyebrow="About / 关于未知领域"
+        index="Est. 2024"
+        title={
+          <>
+            一群把未知
+            <br />
+            <span className="text-klein">变成系统的人</span>
+          </>
+        }
+        description="让前沿 AI 能力，经过研究、工程与产品的协同，成为企业可以持续使用的系统。"
+        aside={
+          <ol className="border-t border-line">
+            {APPROACH_STEPS.map((step) => (
+              <li
+                key={step.index}
+                className="grid grid-cols-[40px_1fr] gap-x-4 border-b border-line py-4"
+              >
+                <span className="font-mono text-xs leading-7 text-klein">
+                  {step.index}
+                </span>
+                <div>
+                  <p className="font-medium">{step.title}</p>
+                  <p className="mt-0.5 text-sm text-muted">{step.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        }
+      />
+
+      {/* 使命 */}
+      <section className="py-24 sm:py-36">
         <Container>
-          <div className="grid min-h-[520px] items-center gap-10 py-20 sm:py-28 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-8">
-              <p className="mb-5 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold)]">
-                <span className="h-px w-8 bg-[var(--gold)]" aria-hidden />
-                About Unrealm AI
-              </p>
-              <h1 className="max-w-4xl text-4xl font-semibold leading-[1.02] text-[var(--fg)] sm:text-6xl lg:text-7xl">
-                一群把未知
-                <span className="block text-[var(--accent)]">变成系统的人</span>
-              </h1>
-            </div>
-
-            {/* 右：企业 AI 能力协同面板 */}
-            <div className="lg:col-span-4">
-              <div className="about-hero-panel">
-                <div className="about-panel-head">
-                  <span>
-                    UNREALM AI <i>/</i> OUR APPROACH
-                  </span>
-                  <span className="about-panel-count">01 — 03</span>
-                </div>
-
-                <div className="about-panel-intro">
-                  <span className="about-panel-eyebrow">
-                    FROM CAPABILITY TO REAL BUSINESS
-                  </span>
-                  <p>
-                    让前沿 AI 能力，经过研究、工程与产品的协同，成为企业可以持续使用的系统。
-                  </p>
-                </div>
-
-                <div className="about-panel-steps" aria-label="企业 AI 能力协同">
-                  {APPROACH_STEPS.map((step) => (
-                    <div key={step.index} className="about-panel-step">
-                      <span className="about-step-index">{step.index}</span>
-                      <div className="about-step-copy">
-                        <strong>{step.title}</strong>
-                        <small>{step.desc}</small>
-                      </div>
-                      <span className="about-step-mark" aria-hidden="true">
-                        ↗
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="about-panel-foot">
-                  <span>RESEARCH</span>
-                  <i />
-                  <span>ENGINEERING</span>
-                  <i />
-                  <span>DELIVERY</span>
-                </div>
-
-                <span className="about-panel-orbit" aria-hidden="true" />
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* <section className="bg-[var(--bg)] py-20 sm:py-28">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold)]">
-                Mission
-              </p>
-              <h2 className="text-3xl font-semibold leading-tight text-[var(--fg)] sm:text-5xl">
-                让可靠的 AI，进入真实业务现场
-              </h2>
-            </div>
-            <div className="space-y-6 text-lg leading-relaxed text-[var(--muted)] lg:col-span-7">
+          <SectionHeader
+            index="01"
+            label="Mission / 使命"
+            title="让可靠的 AI，进入真实业务现场"
+          />
+          <div className="mt-14 grid gap-12 sm:mt-20 lg:grid-cols-12">
+            <div className="space-y-6 text-lg leading-[1.9] text-muted lg:col-span-6 lg:col-start-7">
               <p>
-                我们相信，AI 的价值不在于一次惊艳演示，而在于能否被组织稳定地使用、持续地治理，并在真实工作流中产生确定结果。
+                <span className="text-ink">
+                  我们相信，AI 的价值不在于一次惊艳演示，
+                </span>
+                而在于能否被组织稳定地使用、持续地治理，并在真实工作流中产生确定结果。
               </p>
               <p>
                 因此，未知领域同时关注模型能力、工程系统和产品体验：既向前探索边界，也向内打磨可靠性。
@@ -188,130 +114,117 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="mt-14 grid grid-cols-1 border-y border-[var(--line)] lg:grid-cols-3">
-            {PRINCIPLES.map((item) => (
-              <article
-                key={item.index}
-                className="min-h-[260px] border-b border-[var(--line)] py-8 lg:border-b-0 lg:border-r lg:px-8 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0"
+          <ol className="mt-16 grid gap-px overflow-hidden rounded-[24px] border border-line bg-line sm:mt-24 lg:grid-cols-3">
+            {PRINCIPLES.map((p) => (
+              <li
+                key={p.num}
+                className="flex min-h-[300px] flex-col justify-between bg-paper p-6 sm:p-8"
               >
-                <div className="flex items-center gap-4">
-                  <span className="font-mono text-sm text-[var(--accent)]">
-                    {item.index}
-                  </span>
-                  <span className="h-px flex-1 bg-[var(--line-strong)]" />
+                <div className="eyebrow flex justify-between text-subtle">
+                  <span className="text-klein">{p.num}</span>
+                  <span>{p.en}</span>
                 </div>
-                <h3 className="mt-16 text-2xl font-semibold text-[var(--fg)]">
-                  {item.title}
-                </h3>
-                <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-[var(--muted)]">
-                  {item.description}
-                </p>
-              </article>
+                <div>
+                  <h3 className="text-3xl font-semibold tracking-[-0.02em]">
+                    {p.title}
+                  </h3>
+                  <p className="mt-4 max-w-sm text-[15px] leading-[1.85] text-muted">
+                    {p.desc}
+                  </p>
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </Container>
-      </section> */}
+      </section>
 
-      <section id="team" className="scroll-mt-24 bg-[var(--surface)] py-20 sm:py-28">
+      {/* 团队 */}
+      <section id="team" className="bg-ink py-24 text-white sm:py-36">
         <Container>
-          <div className="grid gap-8 border-b border-[var(--line)] pb-10 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7">
-              <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold)]">
-                Team
-              </p>
-              <h2 className="text-3xl font-semibold leading-tight text-[var(--fg)] sm:text-5xl">
-                团队介绍
-              </h2>
-            </div>
-            <p className="max-w-xl text-base leading-relaxed text-[var(--muted)] lg:col-span-5">
-              小而扎实的核心团队，把研究判断、工程能力和产品直觉放在同一张桌上协作。
-            </p>
-          </div>
+          <SectionHeader
+            tone="dark"
+            index="02"
+            label="Team / 团队介绍"
+            title="团队介绍"
+            description="小而扎实的核心团队，把研究判断、工程能力和产品直觉放在同一张桌上协作。"
+          />
 
-          <div className="grid grid-cols-1 border-b border-[var(--line)] lg:grid-cols-2">
-            {TEAM_MEMBERS.map((member, idx) => {
-              const isLastOddMember =
-                HAS_ODD_TEAM_COUNT && idx === TEAM_MEMBERS.length - 1;
-
-              return (
-                <article
-                  key={member.name}
-                  className={cn(
-                    "group grid grid-cols-1 items-start gap-6 sm:grid-cols-[192px_1fr] border-t border-[var(--line)] py-8",
-                    idx % 2 === 0 &&
-                      !isLastOddMember &&
-                      "lg:border-r lg:pr-10",
-                    idx % 2 === 1 && "lg:pl-10",
-                    isLastOddMember && "lg:col-span-2",
-                  )}
-                >
+          <ul className="mt-14 grid gap-4 sm:mt-20 sm:grid-cols-2 lg:grid-cols-3">
+            {TEAM_MEMBERS.map((member, idx) => (
+              <li
+                key={member.name}
+                className="group overflow-hidden rounded-[24px] border border-line-dark bg-ink-2"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden">
                   <Image
                     src={member.photo}
                     alt={`${member.name}的 AI 生成示意照片`}
                     width={768}
                     height={768}
-                    sizes="(min-width: 640px) 192px, 100vw"
-                    className="aspect-square w-full rounded-lg object-cover sm:w-48"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="h-full w-full object-cover grayscale transition-[filter,transform] duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03] group-hover:grayscale-0"
                   />
-                  <div>
-                    <p className="text-sm text-[var(--subtle)]">0{idx + 1}</p>
-                    <h3 className="mt-5 text-3xl font-semibold text-[var(--fg)]">
-                      {member.name}
-                    </h3>
-                    <p className="mt-3 text-base font-medium text-[var(--gold)]">
-                      {member.title}
-                    </p>
-                    <p className="mt-5 max-w-md text-sm leading-relaxed text-[var(--muted)]">
-                      {member.focus}
-                    </p>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+                  <span className="eyebrow absolute top-4 left-4 rounded-full bg-ink/70 px-2.5 py-1 text-white/80 backdrop-blur">
+                    0{idx + 1}
+                  </span>
+                </div>
+                <div className="p-6 sm:p-7">
+                  <h3 className="text-2xl font-semibold">{member.name}</h3>
+                  <p className="mt-1.5 text-sm text-klein-soft">
+                    {member.title}
+                  </p>
+                  <p className="mt-5 text-sm leading-[1.85] text-white/55">
+                    {member.focus}
+                  </p>
+                </div>
+              </li>
+            ))}
+
+            {/* 第六格：品牌块，补齐网格 */}
+            <li className="relative isolate flex min-h-[320px] flex-col justify-between overflow-hidden rounded-[24px] bg-klein p-6 sm:p-7">
+              <span className="eyebrow text-white/70">Research · Engineering · Delivery</span>
+              <p className="text-2xl leading-[1.5] font-medium tracking-[-0.01em]">
+                研究判断、工程能力和产品直觉，放在同一张桌上。
+              </p>
+            </li>
+          </ul>
         </Container>
       </section>
 
-      <section className="bg-[var(--bg)] py-20 sm:py-28">
+      {/* 发展历程 */}
+      <section className="py-24 sm:py-36">
         <Container>
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-4">
-              <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold)]">
-                Timeline
-              </p>
-              <h2 className="text-3xl font-semibold text-[var(--fg)]">
-                发展历程
-              </h2>
-            </div>
-            <div className="lg:col-span-8">
-              <ol className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
-                {MILESTONES.map((item) => (
-                  <li
-                    key={item.year}
-                    className="grid gap-4 py-7 sm:grid-cols-[120px_1fr_auto] sm:items-baseline"
-                  >
-                    <span className="font-mono text-2xl font-semibold tabular-nums text-[var(--fg)]">
-                      {item.year}
-                    </span>
-                    <div>
-                      <h3 className="text-xl font-semibold text-[var(--fg)]">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2 leading-relaxed text-[var(--muted)]">
-                        {item.desc}
-                      </p>
-                    </div>
-                    <ArrowUpRight
-                      className="hidden h-4 w-4 text-[var(--accent)] sm:block"
-                      aria-hidden
-                    />
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
+          <SectionHeader index="03" label="Timeline / 发展历程" title="发展历程" />
+
+          <ol className="relative mt-14 grid gap-10 sm:mt-20 lg:grid-cols-3 lg:gap-6">
+            <span
+              className="absolute top-[7px] right-0 left-0 hidden h-px bg-line-strong lg:block"
+              aria-hidden
+            />
+            {MILESTONES.map((item, idx) => (
+              <li key={item.year} className="relative">
+                <span
+                  className={
+                    idx === MILESTONES.length - 1
+                      ? "relative block h-[15px] w-[15px] bg-klein"
+                      : "relative block h-[15px] w-[15px] border border-ink bg-paper"
+                  }
+                  aria-hidden
+                />
+                <p className="mt-8 font-mono text-[clamp(3rem,6vw,5.5rem)] leading-none font-medium tracking-[-0.06em]">
+                  {item.year}
+                </p>
+                <h3 className="mt-6 text-xl font-semibold">{item.title}</h3>
+                <p className="mt-2 max-w-xs text-[15px] leading-[1.8] text-muted">
+                  {item.desc}
+                </p>
+              </li>
+            ))}
+          </ol>
         </Container>
       </section>
+
+      <ContactSection />
     </>
   );
 }

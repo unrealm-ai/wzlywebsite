@@ -1,94 +1,51 @@
 ---
 name: unknownfield-homepage-layout
-description: Use when editing, redesigning, reviewing, or implementing the UnknownField/未知领域 homepage visual layout in this repository, especially homepage section layout, section titles, product/customer/capability/news/CTA blocks, or requests that mention left-right layout, vertical titles, left-aligned content, removing dividers, black-white-light-orange brand styling, or preserving unchanged homepage content.
+description: Use when editing, redesigning, reviewing, or adding any page or section of the UnknownField/未知领域 website. Describes the v2 design system (Klein blue + paper + ink, editorial grid, mono labels, generative field visual) and the shared components every section must reuse.
 ---
 
-# UnknownField Homepage Layout
+# 未知领域 Website · Design System v2
 
-## Core Rule
+The site was redesigned from scratch. Every new or edited section must follow this system instead of inventing new styles.
 
-Apply one consistent homepage section pattern:
+## Brand tokens (defined in `src/app/globals.css` via Tailwind v4 `@theme`)
 
-- Use a two-column layout for homepage content sections.
-- Put the section title in the left column.
-- Render the main title vertically, one character or intentional token per line.
-- Put section content in the right column.
-- Keep right-side content left-aligned.
-- Preserve existing content, data sources, links, routes, anchors, metadata, and component boundaries unless the user explicitly asks to change them.
+| Token | Value | Use |
+| --- | --- | --- |
+| `klein` | `#0000FF` | The **only** accent hue. Taken from the logo. CTAs, highlights, active states, small square bullets. |
+| `klein-deep` / `klein-soft` | `#0000C4` / `#8C8CFF` | Hover state / blue text on dark backgrounds (pure `#0000FF` fails contrast on ink). |
+| `paper` / `paper-2` | `#F4F4F0` / `#E9E9E3` | Default page background / subtle filled surfaces. |
+| `ink` / `ink-2` / `ink-3` | `#0A0A0D` … | Dark sections, footer, dark cards. |
+| `muted` / `subtle` | grey text | Body copy / tertiary text. |
+| `line` / `line-strong` / `line-dark` | translucent | Hairlines on paper / stronger borders / hairlines on ink. |
 
-This skill governs homepage sections such as capability path, product matrix, customer cases, production proof, news, and CTA. Do not apply it to global Header/Footer unless the user explicitly asks.
+Do **not** introduce new hues (no gold, orange, gradients of other colours). Derive variants with opacity (`text-white/55`, `bg-ink/70`).
 
-## Layout Pattern
+## Typography
 
-Prefer this structure for homepage sections:
+- `display` class: large headings, weight 600, tracking −0.035em. Sizes use `clamp()` (hero ≈ `clamp(3.4rem,10.4vw,10.5rem)`, section ≈ `clamp(2.25rem,5.2vw,4.75rem)`).
+- `eyebrow` class: mono, 11px, uppercase, 0.14em tracking. Used for labels, indices, metadata rows.
+- Chinese falls back to PingFang SC / Hiragino / YaHei; Latin uses Geist + Geist Mono.
 
-```tsx
-<section className="relative overflow-hidden bg-[var(--bg)] py-16 sm:py-20">
-  <Container>
-    <div className="grid gap-6 lg:grid-cols-[120px_minmax(0,1fr)] lg:items-start">
-      <div className="py-2">
-        <p className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-[var(--accent)]">
-          Section Label
-        </p>
-        <h2
-          aria-label="完整中文标题"
-          className="flex flex-col items-start gap-0 text-3xl font-semibold leading-[0.95] text-[var(--fg)] sm:text-5xl"
-        >
-          {TITLE_LINES.map((line) => (
-            <span key={line} aria-hidden="true">
-              {line}
-            </span>
-          ))}
-        </h2>
-      </div>
+## Layout grammar
 
-      <div className="text-left">{/* section content */}</div>
-    </div>
-  </Container>
-</section>
-```
+- `Container` (max 1400px, `width="narrow"` = 880px for articles).
+- 12-column grid on `lg`. Typical split: title `lg:col-span-7`, description `lg:col-span-4 lg:col-start-9`, bottom-aligned.
+- Every section opens with `SectionHeader` (`src/components/layout/SectionHeader.tsx`): hairline + `■ Label / 中文` on the left, `(0N)` on the right, then title + description. Inner pages use `PageHero`.
+- Section rhythm on the homepage: paper → ink → paper → paper-2 → paper → klein CTA → ink footer.
+- Radii: cards `rounded-[24px]`, hero visual `rounded-[28px]`, buttons `rounded-full`.
+- Small solid squares (`h-2 w-2 bg-klein`) are the recurring bullet/marker — echoing the logo's block geometry.
 
-Use `120px` for compact title columns. Use up to `160px` only when the left column needs a CTA or a short secondary control. Avoid wide left columns that push the content to the right.
+## Components to reuse
 
-## Vertical Title Rules
+- `ButtonLink` (`ui/Button.tsx`): variants `primary | ink | outline | outline-light | white`, sizes `md | lg`, animated arrow.
+- `Logo` / `LogoMark` (`brand/Logo.tsx`): vector logo, colour follows `currentColor`.
+- `FieldCanvas` (`visual/FieldCanvas.tsx`): generative perspective dot-field used in the hero. Pauses off-screen, respects reduced motion.
+- `ContactSection`: full-bleed Klein-blue closing CTA, reused at the bottom of home / products / about.
 
-- Split Chinese titles into an explicit `const TITLE_LINES = [...] as const`.
-- Put one Chinese character per line.
-- Keep short Latin tokens such as `AI` as one token when that reads better.
-- Keep punctuation attached to its preceding phrase when requested, such as `起，`.
-- Use `aria-label` on the heading with the full readable title.
-- Set each visual token `aria-hidden="true"`.
-- Do not use CSS `writing-mode`, rotation, or letter-stacked text hacks.
-- Do not shrink desktop title size with `lg:text-4xl` if the section is meant to match customer-case sizing; use `text-3xl sm:text-5xl`.
+## Rules
 
-## Alignment And Spacing
-
-- Right-side content must start at the left edge of its content column.
-- Avoid `lg:text-right` in homepage section bodies unless explicitly requested.
-- Use `gap-6` between left and right columns by default.
-- Avoid empty title bands, large unused whitespace, or content that starts far to the right.
-- Keep cards, rows, and stats left-aligned inside the right column.
-- For dense information maps, prefer table-like rows, light borders, and compact spacing over decorative cards.
-- Keep right-side homepage content transparent by default, including product maps, customer cases, news lists, and similar repeated content.
-- Do not use filled surfaces such as `bg-[var(--surface-elevated)]` on right-side containers or repeated items unless the user explicitly asks for a filled card treatment.
-
-## Divider Rules
-
-- Do not add top/bottom horizontal divider lines around the left title column unless explicitly requested.
-- Remove standalone title-section divider lines when they create empty bands.
-- Keep only structural separators that clarify the right-side content, such as row dividers inside product/customer lists.
-- When converting filled cards to transparent content, replace `gap-px` plus parent background separators with explicit borders on the transparent items.
-- Use light neutral lines and淡橙 accent only as a small signal, not as a large color block.
-
-## Motion
-
-Homepage content should be stable and visible. If `Reveal` causes blank sections, delayed visibility, hash-navigation issues, or confusing screenshots, remove the `Reveal` wrapper from that section instead of relying on animation.
-
-## Implementation Discipline
-
-- Read the existing section component first.
-- Make the smallest scoped change that satisfies the requested layout issue.
-- Do not change product/customer/news data, copy, order, links, metadata, or routes unless asked.
-- Continue using existing project helpers such as `Container`, `PRODUCTS`, and shared label functions.
-- After code edits, run `tsc --noEmit`, `eslint`, and `next build` when feasible.
-- Visually check desktop and mobile when the change affects layout.
+- Content must stay visible without JS. No scroll-reveal that hides content; only the CSS `animate-rise` entrance on hero elements.
+- Hover states: lift (`-translate-y-1`), arrow nudge, or Klein fill. Keep transitions on `ease-[var(--ease-out-expo)]`.
+- Keep product / news / team data in `src/lib/*` and page-level constants; don't duplicate copy across components.
+- Avoid `setState` inside `useEffect` bodies (eslint `react-hooks` rules) — use `useSyncExternalStore` or event handlers.
+- After edits run `pnpm typecheck`, `pnpm lint`, `pnpm build`, and visually check desktop (1440px) and mobile (390px).

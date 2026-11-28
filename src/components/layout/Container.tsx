@@ -1,29 +1,24 @@
 import { cn } from "@/lib/utils";
 
-interface ContainerProps extends React.HTMLAttributes<HTMLDivElement> {
-  // 容器宽度策略：默认 page (1280) / content (768) / wide (全宽)
-  width?: "page" | "content" | "wide";
+interface ContainerProps {
+  className?: string;
+  children: React.ReactNode;
+  /** narrow：文章阅读宽度 */
+  width?: "default" | "narrow";
 }
 
-// 统一页面外边距与最大宽度的容器
 export function Container({
   className,
-  width = "page",
   children,
-  style,
-  ...rest
+  width = "default",
 }: ContainerProps) {
   return (
     <div
       className={cn(
-        "mx-auto w-full px-6 sm:px-8",
-        width === "page" && "max-w-[1280px]",
-        width === "content" && "max-w-[768px]",
-        width === "wide" && "max-w-none",
+        "mx-auto w-full px-5 sm:px-8 lg:px-12",
+        width === "default" ? "max-w-[1400px]" : "max-w-[880px]",
         className,
       )}
-      style={{ boxSizing: "border-box", ...style }}
-      {...rest}
     >
       {children}
     </div>
