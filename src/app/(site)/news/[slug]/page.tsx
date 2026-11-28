@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { NEWS_ITEMS, getNewsItem } from "@/lib/news";
 import { buildPageMetadata } from "@/lib/seo";
@@ -26,7 +26,6 @@ export async function generateMetadata({ params }: PageProps) {
   });
 }
 
-// 详情占位页 —— MDX 加载逻辑将在阶段 6 接入
 export default async function NewsDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const item = getNewsItem(slug);
@@ -35,46 +34,85 @@ export default async function NewsDetailPage({ params }: PageProps) {
     notFound();
   }
 
+  const index = NEWS_ITEMS.findIndex((n) => n.slug === slug);
+  const newer = index > 0 ? NEWS_ITEMS[index - 1] : undefined;
+  const older = index < NEWS_ITEMS.length - 1 ? NEWS_ITEMS[index + 1] : undefined;
+
   return (
-    <article className="py-20 sm:py-28">
-      <Container width="content">
-        <Link
-          href="/news"
-          className="inline-flex items-center gap-1.5 text-sm text-[var(--muted)] hover:text-[var(--fg)] transition-colors mb-12"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden />
-          返回新闻列表
-        </Link>
-
-        <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[var(--gold)]">
-          {item.category}
-        </p>
-        <h1 className="text-4xl font-semibold leading-tight sm:text-5xl">
-          {item.title}
-        </h1>
-        <time className="block mt-6 text-sm text-[var(--muted)]">
-          {item.date.replace(/-/g, ".")}
-        </time>
-
-        <div className="prose hairline-card mt-12 rounded-lg p-6 sm:p-8">
-          <p>{item.excerpt}</p>
-          <p>
-            这里将渲染 MDX 内容。当前为占位说明：在阶段 6 中将完成 MDX
-            集成、frontmatter 解析、上一篇/下一篇导航与 ISR 重验证。
-          </p>
-          <p>
-            你可以在 <code>src/content/news/</code> 下添加{" "}
-            <code>.mdx</code> 文件，新增的文章会自动出现在列表与详情中。
-          </p>
-          <h2>正文示例</h2>
-          <p>
-            未知领域专注于大模型与智能体技术，把前沿研究转化为可落地的产品。
-            我们相信下一代生产力源自人与智能体的协作。
-          </p>
-          <blockquote>
-            探索未知，定义边界 —— 这是我们正在做的事。
-          </blockquote>
+    <article className="pt-16">
+      <Container>
+        <div className="eyebrow flex items-center justify-between gap-4 border-b border-line py-4 text-muted">
+          <Link
+            href="/news"
+            className="inline-flex items-center gap-2 transition-colors hover:text-ink"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
+            返回新闻列表
+          </Link>
+          <span className="text-klein">{item.category}</span>
         </div>
+      </Container>
+
+      <Container width="narrow">
+        <header className="pt-16 pb-12 sm:pt-24">
+          <time
+            dateTime={item.date}
+            className="eyebrow block text-muted"
+          >
+            {item.date.replace(/-/g, ".")}
+          </time>
+          <h1 className="display mt-6 animate-rise text-[clamp(2.25rem,5vw,4rem)] leading-[1.15]">
+            {item.title}
+          </h1>
+          <p className="mt-8 text-xl leading-[1.75] text-ink/80">
+            {item.excerpt}
+          </p>
+        </header>
+
+        <div className="prose-article border-t border-line pt-12 pb-20">
+          <p>
+            未知领域专注于大模型与智能体技术，把前沿研究转化为可落地的产品。我们相信下一代生产力源自人与智能体的协作。
+          </p>
+          <blockquote>探索未知，定义边界 —— 这是我们正在做的事。</blockquote>
+        </div>
+      </Container>
+
+      <Container>
+        <nav
+          aria-label="更多文章"
+          className="grid border-t border-line sm:grid-cols-2"
+        >
+          {newer ? (
+            <Link
+              href={`/news/${newer.slug}`}
+              className="group flex flex-col gap-3 border-b border-line py-10 sm:border-r sm:border-b-0 sm:pr-10"
+            >
+              <span className="eyebrow inline-flex items-center gap-2 text-muted">
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden />
+                较新
+              </span>
+              <span className="text-xl font-semibold leading-[1.4] transition-colors group-hover:text-klein">
+                {newer.title}
+              </span>
+            </Link>
+          ) : (
+            <span className="hidden sm:block sm:border-r sm:border-line" />
+          )}
+          {older && (
+            <Link
+              href={`/news/${older.slug}`}
+              className="group flex flex-col items-end gap-3 py-10 text-right sm:pl-10"
+            >
+              <span className="eyebrow inline-flex items-center gap-2 text-muted">
+                更早
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              </span>
+              <span className="text-xl font-semibold leading-[1.4] transition-colors group-hover:text-klein">
+                {older.title}
+              </span>
+            </Link>
+          )}
+        </nav>
       </Container>
     </article>
   );
