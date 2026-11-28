@@ -130,6 +130,25 @@
     line-height: 1.7;
     color: var(--color-ink);
   }
+
+  /* 结构化文章正文（ArticleBody） */
+  .article-body > * + * {
+    margin-top: 1.5rem;
+  }
+  .article-body > .article-h2 {
+    margin-top: 4.5rem;
+  }
+  .article-body > .article-wide,
+  .article-body > .article-wide + * {
+    margin-top: 3rem;
+  }
+  /* 图片与强调块突破正文列宽 */
+  .article-wide {
+    position: relative;
+    left: 50%;
+    width: min(1040px, calc(100vw - 2.5rem));
+    transform: translateX(-50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

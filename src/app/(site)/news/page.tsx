@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { PageHero } from "@/components/sections/PageHero";
@@ -43,6 +44,18 @@ export default function NewsPage() {
                     <p className="mt-4 max-w-2xl text-[15px] leading-[1.85] text-muted">
                       {item.excerpt}
                     </p>
+                    {item.cover && (
+                      <div className="mt-8 max-w-3xl overflow-hidden rounded-[20px] bg-ink">
+                        <Image
+                          src={item.cover.src}
+                          alt={item.cover.alt}
+                          width={item.cover.width}
+                          height={item.cover.height}
+                          sizes="(min-width: 1024px) 768px, 100vw"
+                          className="h-auto w-full transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.02]"
+                        />
+                      </div>
+                    )}
                   </div>
                   <div className="hidden lg:col-span-1 lg:flex lg:justify-end">
                     <span className="grid h-11 w-11 place-items-center rounded-full border border-line-strong transition-colors duration-300 group-hover:border-klein group-hover:bg-klein group-hover:text-white">

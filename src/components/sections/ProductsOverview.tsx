@@ -15,7 +15,7 @@ type Tone = "klein" | "ink" | "paper" | "outline";
 
 const LAYOUT: Record<string, { span: string; tone: Tone }> = {
   "agent-studio": { span: "lg:col-span-7 lg:row-span-2", tone: "klein" },
-  identale: { span: "lg:col-span-5", tone: "paper" },
+  kikoteam: { span: "lg:col-span-5", tone: "paper" },
   atlas: { span: "lg:col-span-5", tone: "ink" },
   compass: { span: "lg:col-span-6", tone: "outline" },
   consulting: { span: "lg:col-span-6", tone: "outline" },
