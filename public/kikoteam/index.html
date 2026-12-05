@@ -117,7 +117,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   margin:26px auto 0;max-width:31em;color:var(--ink-2);font-size:var(--fs-body);
   text-wrap:balance;animation:fadeUp .8s var(--ease) .34s both;
 }
-.hero-cta{margin-top:30px;animation:fadeUp .8s var(--ease) .44s both}
+.hero-cta{margin-top:30px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;animation:fadeUp .8s var(--ease) .44s both}
+.hero-alt{font-size:var(--fs-sm);color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .18s var(--ease),border-color .18s var(--ease)}
+.hero-alt:hover{color:var(--ink);border-color:var(--ink)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
 /* ---------- workbench mock ---------- */
@@ -388,6 +390,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .faq p{padding:0 0 24px;color:var(--muted);max-width:40em;margin-top:-6px}
 .faq summary:hover{color:var(--mint-deep)}
 
+/* ---------- closing cta ---------- */
+.cta-band{background:var(--dark);color:#EDF3F0;padding:clamp(52px,6.5vw,84px) 0}
+.cta-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.cta-inner h2{color:#fff;font-size:clamp(1.6rem,3.4vw,2.6rem);line-height:1.2;letter-spacing:-.02em;max-width:14em}
+.cta-inner p{margin-top:14px;color:var(--dark-muted);max-width:32em}
+.btn-mint{background:var(--mint);color:var(--ink)}
+.btn-mint:hover{background:#fff;color:var(--ink)}
+
 /* ---------- footer ---------- */
 .site-foot{border-top:1px solid var(--line);padding:52px 0 40px;background:#EFF2EE}
 .foot-top{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
@@ -510,7 +520,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     </nav>
     <div class="head-actions">
       <a class="gh-link" href="https://github.com/unrealm-ai/kikoteam" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="#deploy">开始部署</a>
+      <a class="btn" href="https://kikoteam.com">进入产品</a>
     </div>
   </div>
 </header>
@@ -525,7 +535,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
       </h1>
       <p class="hero-lead">按岗位写好职责，绑定模型、Skill 与 MCP 工具。装在自己的机器上，在群里直接派活，长任务交给后台，需要拍板时来找你。</p>
       <div class="hero-cta">
-        <a class="btn btn-lg" href="#deploy">本机跑起来看看 <span class="arw">→</span></a>
+        <a class="btn btn-lg" href="https://kikoteam.com">打开 kikoteam.com <span class="arw">→</span></a>
+        <a class="hero-alt" href="#deploy">或在本机自托管</a>
       </div>
     </div>
 
@@ -865,6 +876,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   </section>
 </main>
 
+<section class="cta-band" id="hosted" aria-labelledby="cta-title">
+  <div class="wrap cta-inner rv">
+    <div>
+      <h2 id="cta-title">不想自己运维，就用托管版</h2>
+      <p>kikoteam.com 跑的是同一套平台，打开浏览器就能用，权限和数据按工作区隔离。</p>
+    </div>
+    <a class="btn btn-mint" href="https://kikoteam.com">打开 kikoteam.com <span class="arw">→</span></a>
+  </div>
+</section>
+
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-top">
@@ -898,6 +919,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
       <div class="foot-links">
         <div class="foot-col">
           <b>产品</b>
+          <a href="https://kikoteam.com">kikoteam.com</a>
           <a href="#flow">工作方式</a>
           <a href="#caps">产品能力</a>
           <a href="#catalog">内置目录</a>
