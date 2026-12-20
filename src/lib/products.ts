@@ -62,7 +62,7 @@ export const PRODUCTS: Product[] = [
     status: "available",
     category: "platform",
     links: [
-      { label: "抢鲜体验", href: "https://kiko.weizhilingyu.com/" },
+      { label: "KIKO 企业级 AI 员工云平台", href: "https://www.kikoteam.com/" },
       { label: "GitHub 开源", href: "https://github.com/unrealm-ai/kikoteam" },
     ],
   },

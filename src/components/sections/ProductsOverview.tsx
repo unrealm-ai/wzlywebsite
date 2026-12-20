@@ -91,10 +91,10 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
   const layout = LAYOUT[product.id] ?? { span: "lg:col-span-6", tone: "outline" as Tone };
   const tone = TONE[layout.tone];
   const featured = layout.tone === "klein";
+  const primaryLink = product.links?.[0];
 
   return (
-    <Link
-      href={`/products#${product.id}`}
+    <article
       className={cn(
         "group relative flex min-h-[300px] flex-col justify-between overflow-hidden rounded-[24px] p-6 transition-[transform,border-color] duration-500 ease-[var(--ease-out-expo)] hover:-translate-y-1 sm:p-8",
         tone.card,
@@ -146,7 +146,12 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
               : "text-3xl sm:text-[34px]",
           )}
         >
-          {product.name}
+          <Link
+            href={`/products#${product.id}`}
+            className="after:absolute after:inset-0 after:z-10"
+          >
+            {product.name}
+          </Link>
         </h3>
         <p
           className={cn(
@@ -156,6 +161,23 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
         >
           {product.tagline}
         </p>
+        {primaryLink && (
+          <div className="mt-5">
+            <ButtonLink
+              href={primaryLink.href}
+              variant={
+                featured
+                  ? "white"
+                  : layout.tone === "ink"
+                    ? "outline-light"
+                    : "ink"
+              }
+              className="relative z-20"
+            >
+              {primaryLink.label}
+            </ButtonLink>
+          </div>
+        )}
       </div>
 
       {featured ? (
@@ -186,7 +208,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
           />
         </div>
       )}
-    </Link>
+    </article>
   );
 }
 

@@ -63,7 +63,7 @@ export function ButtonLink({
       <a
         href={href}
         className={classes}
-        {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        {...(newTab ? { target: "_blank", rel: "noopener" } : {})}
       >
         {content}
       </a>
