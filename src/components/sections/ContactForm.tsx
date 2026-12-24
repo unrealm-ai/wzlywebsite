@@ -7,8 +7,8 @@ import { cn } from "@/lib/utils";
 
 const TOPICS = [
   "企业 AI 解决方案",
-  "Agent Cloud",
-  "Kikoteam",
+  "Harness Cloud",
+  "Kikonow",
   "Atlas 2.0",
   "技术合作",
   "其他需求",

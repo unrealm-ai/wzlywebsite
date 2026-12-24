@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 export const metadata = buildPageMetadata({
   title: "产品与服务",
   description:
-    "未知领域提供 Agent Cloud、Kikoteam 企业级 AI 员工平台、企业级大模型平台、行业知识助手与端到端 AI 咨询服务。",
+    "未知领域提供 Harness Cloud、Kikonow 企业级 AI 员工平台、企业级大模型平台、行业知识助手与端到端 AI 咨询服务。",
   path: "/products",
 });
 
