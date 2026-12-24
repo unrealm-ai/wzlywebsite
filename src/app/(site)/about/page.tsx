@@ -21,6 +21,12 @@ const TEAM_MEMBERS = [
     focus: "全面负责公司 AI Native 产品与技术，主导制定公司 AI Native 战略方向，推动产品创新与技术落地。",
   },
   {
+    photo: "/team/linda-yang.webp",
+    name: "Linda YANG",
+    title: "COO",
+    focus: "全面负责公司运营管理、商业化推进与组织协同，推动核心业务高效落地与持续增长。",
+  },
+  {
     photo: "/team/hu-jian-v2.webp",
     name: "胡健",
     title: "首席研究员",
@@ -49,7 +55,7 @@ const TEAM_MEMBERS = [
 const MILESTONES = [
   { year: "2024", title: "公司创立", desc: "由 AI 研究、工程与产品团队共同发起。" },
   { year: "2025", title: "首款产品发布", desc: "unrealm-ai Atlas 1.0 上线，服务首批企业客户。" },
-  { year: "2026", title: "智能体平台公测", desc: "Agent Cloud 与 Compass 行业助手发布。" },
+  { year: "2026", title: "智能体平台公测", desc: "Harness Cloud 与 Compass 行业助手发布。" },
 ] as const;
 
 const APPROACH_STEPS = [
@@ -162,7 +168,7 @@ export default function AboutPage() {
                     width={768}
                     height={768}
                     sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="h-full w-full object-cover grayscale transition-[filter,transform] duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03] group-hover:grayscale-0"
+                    className="h-full w-full object-cover object-[50%_22%] grayscale transition-[filter,transform] duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03] group-hover:grayscale-0"
                   />
                   <span className="eyebrow absolute top-4 left-4 rounded-full bg-ink/70 px-2.5 py-1 text-white/80 backdrop-blur">
                     0{idx + 1}
@@ -180,13 +186,6 @@ export default function AboutPage() {
               </li>
             ))}
 
-            {/* 第六格：品牌块，补齐网格 */}
-            <li className="relative isolate flex min-h-[320px] flex-col justify-between overflow-hidden rounded-[24px] bg-klein p-6 sm:p-7">
-              <span className="eyebrow text-white/70">Research · Engineering · Delivery</span>
-              <p className="text-2xl leading-[1.5] font-medium tracking-[-0.01em]">
-                研究判断、工程能力和产品直觉，放在同一张桌上。
-              </p>
-            </li>
           </ul>
         </Container>
       </section>

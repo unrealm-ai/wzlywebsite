@@ -1,4 +1,4 @@
-import { KIKOTEAM_LAUNCH_BODY } from "@/content/news/kikoteam-launch";
+import { KIKONOW_LAUNCH_BODY } from "@/content/news/kikonow-launch";
 
 /** 文章正文块 —— 用结构化数据描述，渲染见 components/article/ArticleBody */
 export type ArticleBlock =
@@ -42,23 +42,23 @@ export interface NewsItem {
 // 按日期倒序排列；首页取第一条作为头条
 export const NEWS_ITEMS: NewsItem[] = [
   {
-    slug: "kikoteam-launch",
-    title: "Kikoteam 正式发布：从个人提效，迈向组织提效",
+    slug: "kikonow-launch",
+    title: "Kikonow 正式发布：从个人提效，迈向组织提效",
     excerpt:
-      "Kikoteam，一个面向组织协作的企业级 AI 员工平台。让 AI 员工拥有清晰的岗位权责、持续推进目标的能力，在企业协作中真正接得住、推得动、管得住。",
+      "Kikonow，一个面向组织协作的企业级 AI 员工平台。让 AI 员工拥有清晰的岗位权责、持续推进目标的能力，在企业协作中真正接得住、推得动、管得住。",
     date: "2026-11-28",
     category: "产品发布",
     cover: {
-      src: "/news/kikoteam-launch/cover.webp",
+      src: "/news/kikonow-launch/cover.webp",
       width: 1280,
       height: 544,
-      alt: "Kikoteam 产品正式发布：从个人提效，迈向组织提效",
+      alt: "Kikonow 产品正式发布：从个人提效，迈向组织提效",
     },
     links: [
-      { label: "开源地址", href: "https://github.com/unrealm-ai/kikoteam" },
+      { label: "开源地址", href: "https://github.com/unrealm-ai/kikonow" },
       { label: "抢鲜体验", href: "https://kiko.weizhilingyu.com/" },
     ],
-    body: KIKOTEAM_LAUNCH_BODY,
+    body: KIKONOW_LAUNCH_BODY,
     source: {
       label: "未知领域AI 公众号",
       href: "https://mp.weixin.qq.com/s/QAvArPF3jv6O8Q3VGKmEWw",
@@ -81,8 +81,8 @@ export const NEWS_ITEMS: NewsItem[] = [
     category: "产品更新",
   },
   {
-    slug: "agent-studio-preview",
-    title: "Agent Cloud 公测开启，1 秒启动云上工作 Agent",
+    slug: "harness-cloud-preview",
+    title: "Harness Cloud 公测开启，1 秒启动云上工作 Agent",
     excerpt:
       "云上托管的 Agents 支持多内核与多模型自由切换，可协作执行，也可在后台自动完成任务。",
     date: "2026-04-05",

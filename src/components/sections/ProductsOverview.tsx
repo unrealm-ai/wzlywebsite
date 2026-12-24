@@ -14,8 +14,8 @@ import { cn } from "@/lib/utils";
 type Tone = "klein" | "ink" | "paper" | "outline";
 
 const LAYOUT: Record<string, { span: string; tone: Tone }> = {
-  "agent-studio": { span: "lg:col-span-7 lg:row-span-2", tone: "klein" },
-  kikoteam: { span: "lg:col-span-5", tone: "paper" },
+  "harness-cloud": { span: "lg:col-span-7 lg:row-span-2", tone: "klein" },
+  kikonow: { span: "lg:col-span-5", tone: "paper" },
   atlas: { span: "lg:col-span-5", tone: "ink" },
   compass: { span: "lg:col-span-6", tone: "outline" },
   consulting: { span: "lg:col-span-6", tone: "outline" },
@@ -50,7 +50,7 @@ const TONE: Record<Tone, { card: string; sub: string; chip: string; line: string
 
 const KERNELS = ["codex", "claude-code", "openclaw"] as const;
 
-/** Agent Cloud 卡片内的示意终端 */
+/** Harness Cloud 卡片内的示意终端 */
 function AgentTerminal() {
   return (
     <div className="rounded-2xl border border-white/20 bg-white/[0.06] p-4 font-mono text-[12px] leading-[1.9] backdrop-blur sm:p-5">
@@ -59,7 +59,7 @@ function AgentTerminal() {
         <span className="h-2 w-2 rounded-full bg-white/30" />
         <span className="h-2 w-2 rounded-full bg-white/30" />
         <span className="ml-auto text-[10px] tracking-[0.14em] text-white/50">
-          AGENT CLOUD
+          HARNESS CLOUD
         </span>
       </div>
       <p className="text-white/60">

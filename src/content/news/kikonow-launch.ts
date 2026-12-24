@@ -1,19 +1,19 @@
 import type { ArticleBlock } from "@/lib/news";
 
-const IMG = "/news/kikoteam-launch";
+const IMG = "/news/kikonow-launch";
 
 /**
- * Kikoteam 正式发布文章正文
+ * Kikonow 正式发布文章正文
  * 首发：未知领域AI 公众号 https://mp.weixin.qq.com/s/QAvArPF3jv6O8Q3VGKmEWw
  */
-export const KIKOTEAM_LAUNCH_BODY: ArticleBlock[] = [
+export const KIKONOW_LAUNCH_BODY: ArticleBlock[] = [
   {
     type: "lead",
-    text: "今天，我们正式发布 **Kikoteam**，一个面向组织协作的企业级 AI 员工平台。",
+    text: "今天，我们正式发布 **Kikonow**，一个面向组织协作的企业级 AI 员工平台。",
   },
   {
     type: "p",
-    text: "Kikoteam 将 AI 员工的身份、职责、权限与持续工作能力结合起来，支持企业级 IM 内 personal agent 交互、任务追踪、任务主动推进，以及工作交接和结果验收。我们希望通过这些能力，让 AI 从服务于个人提效，进一步参与到组织中的长期持久化协作中。",
+    text: "Kikonow 将 AI 员工的身份、职责、权限与持续工作能力结合起来，支持企业级 IM 内 personal agent 交互、任务追踪、任务主动推进，以及工作交接和结果验收。我们希望通过这些能力，让 AI 从服务于个人提效，进一步参与到组织中的长期持久化协作中。",
   },
   {
     type: "statement",
@@ -22,7 +22,7 @@ export const KIKOTEAM_LAUNCH_BODY: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: "个人效率关注一项工作能否更快完成；组织效率还取决于信息能否准确传递、责任能否清楚延续、多个角色能否围绕共同目标持续推进。我们对于 Kikoteam 的设计，在现有业界 personal agents 基础上，进而围绕这几个问题展开。",
+    text: "个人效率关注一项工作能否更快完成；组织效率还取决于信息能否准确传递、责任能否清楚延续、多个角色能否围绕共同目标持续推进。我们对于 Kikonow 的设计，在现有业界 personal agents 基础上，进而围绕这几个问题展开。",
   },
 
   // 01
@@ -37,7 +37,7 @@ export const KIKOTEAM_LAUNCH_BODY: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: "Kikoteam 为 AI 员工提供持续的身份与独立的配置。组织可以设定员工的职责和使用范围，配置其可用能力，并管理员工之间的任务交接关系。这些配置使工作有明确的承接者，也使 AI 的使用范围能够被检查和调整。",
+    text: "Kikonow 为 AI 员工提供持续的身份与独立的配置。组织可以设定员工的职责和使用范围，配置其可用能力，并管理员工之间的任务交接关系。这些配置使工作有明确的承接者，也使 AI 的使用范围能够被检查和调整。",
   },
   {
     type: "quote",
@@ -91,7 +91,7 @@ export const KIKOTEAM_LAUNCH_BODY: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: "在 Kikoteam 的产品理念中，需要人的参与，是推进过程中的一个明确节点。资料缺失时，AI 员工应主动 @ 掌握信息的同事，说明需要补充什么；收到回复后，将信息接回当前工作并继续执行。下一步需要业务判断或审批时，再主动 @ 对应负责人，提供背景、选项和影响。参与者完成当前事项后，后续跟进仍由 AI 员工承接。",
+    text: "在 Kikonow 的产品理念中，需要人的参与，是推进过程中的一个明确节点。资料缺失时，AI 员工应主动 @ 掌握信息的同事，说明需要补充什么；收到回复后，将信息接回当前工作并继续执行。下一步需要业务判断或审批时，再主动 @ 对应负责人，提供背景、选项和影响。参与者完成当前事项后，后续跟进仍由 AI 员工承接。",
   },
   {
     type: "quote",
@@ -111,7 +111,7 @@ export const KIKOTEAM_LAUNCH_BODY: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: "Kikoteam 已提供任务追踪、主动式任务推进，以及事项交接和结果验收能力。事项交接与验收目前以 Beta 形式提供：AI 员工可以交接必要资料与成果，依据原始要求检查交付，未达标时退回整改。",
+    text: "Kikonow 已提供任务追踪、主动式任务推进，以及事项交接和结果验收能力。事项交接与验收目前以 Beta 形式提供：AI 员工可以交接必要资料与成果，依据原始要求检查交付，未达标时退回整改。",
   },
   {
     type: "p",
@@ -130,7 +130,7 @@ export const KIKOTEAM_LAUNCH_BODY: ArticleBlock[] = [
   },
   {
     type: "p",
-    text: "Kikoteam 希望使 AI 员工能够沿着业务目标衔接这些信息，在协作中保留已经确认的事实、当前进展和下一步行动。当前，产品已提供飞书、钉钉及企业微信应用内按显式规则共享群信息的能力，使获准的信息可以用于相关工作，并保留来源和使用边界。",
+    text: "Kikonow 希望使 AI 员工能够沿着业务目标衔接这些信息，在协作中保留已经确认的事实、当前进展和下一步行动。当前，产品已提供飞书、钉钉及企业微信应用内按显式规则共享群信息的能力，使获准的信息可以用于相关工作，并保留来源和使用边界。",
   },
   {
     type: "quote",
@@ -170,7 +170,7 @@ export const KIKOTEAM_LAUNCH_BODY: ArticleBlock[] = [
   },
   {
     type: "quote",
-    text: "Kikoteam 希望将这些持续性的协调工作交给 AI 员工，让人围绕目标管理业务。",
+    text: "Kikonow 希望将这些持续性的协调工作交给 AI 员工，让人围绕目标管理业务。",
   },
   {
     type: "p",
@@ -214,7 +214,7 @@ export const KIKOTEAM_LAUNCH_BODY: ArticleBlock[] = [
   },
   {
     type: "statement",
-    eyebrow: "面向组织协作的企业级 AI 员工平台 · Kikoteam 团队",
-    text: "Kikoteam：从个人提效，迈向组织提效。",
+    eyebrow: "面向组织协作的企业级 AI 员工平台 · Kikonow 团队",
+    text: "Kikonow：从个人提效，迈向组织提效。",
   },
 ];
